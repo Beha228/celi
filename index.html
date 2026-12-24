@@ -231,9 +231,8 @@ footer{border-top:1px solid var(--line);padding-block:32px}footer .w{display:gri
  <section style="padding-top:0"><div class="w"><h2>Методы, которые работают</h2><div class="know" id="km"></div></div></section>
 </div>
 </main>
-<footer id="foot"><div class="w"><p><b>Твои цели видишь только ты.</b> Они хранятся на этом устройстве и никуда не отправляются. Раз в неделю сохраняй копию, она же поможет перенести цели на другой телефон.</p>
-<div class="row"><button data-a="bsave">Сохранить копию</button><button data-a="bload">Загрузить копию</button><button data-a="share">Отправить другу</button></div><input type="file" id="bf" accept=".json,application/json" hidden>
-<div class="row" style="gap:4px 20px"><a href="https://www.instagram.com/istorii.nasreddina/" target="_blank" rel="noopener">Истории Насреддина в Instagram</a></div></div></footer>
+<footer id="foot"><div class="w"><p><b>Твои цели видишь только ты.</b> Они хранятся на этом устройстве. Раз в неделю сохраняй копию: с ней цели можно перенести на другой телефон.</p>
+<div class="row"><button data-a="bsave">Сохранить копию</button><button data-a="bload">Загрузить копию</button></div><input type="file" id="bf" accept=".json,application/json" hidden></div></footer>
 <aside id="help" aria-label="Помощь" hidden></aside>
 <dialog id="gd" aria-labelledby="gh"><form method="dialog" id="gf"><h2 id="gh">Новая цель</h2><label for="gt">Чего хочу добиться<input id="gt" required maxlength="140" placeholder="Например: пробежать 10 км"></label><label for="gdue">К какой дате<input id="gdue" type="date"></label><label for="gw">Зачем мне это<textarea id="gw" rows="2" maxlength="400"></textarea></label><div class="row"><button class="go" value="ok" id="gs1">Сохранить</button><button type="button" data-a="close">Отмена</button><button type="button" class="t" id="gwon" data-a="won"></button><button type="button" class="t" id="gx" data-a="delgoal">Удалить цель</button></div></form></dialog>
 <dialog id="wz" aria-labelledby="wh"><div class="st"><div class="path" id="wp" aria-hidden="true"></div><h2 id="wh" tabindex="-1"></h2><p id="wt"></p><div id="wb"></div><small id="we" role="status"></small><div class="row"><button class="go" data-a="wnext" id="wn"></button><button class="t" data-a="wskip" id="ws"></button></div></div></dialog>
@@ -808,7 +807,7 @@ function readCopy(j){const o={};for(const [id,x] of Object.entries(clean(j)||{})
   if(x.type=='track'){if(!KIND[x.kind])continue;if(x.unit&&![...CUR,...NET].includes(x.unit))x.unit='';if(x.moved&&!DATE.test(x.moved))x.moved='';for(const k in x){const e=x[k];if(/^e\d/.test(k)&&e&&(!DATE.test(e.d)||![e.v,e.m].every(n=>n==null||typeof n=='number')))x[k]=null;if(/^t\d/.test(k)&&e&&(typeof e.x!='string'||(e.done&&!DATE.test(e.done))))x[k]=null}}
   for(const k in x)if((/^r\d_\d$/.test(k)||['rem','eve','week'].includes(k))&&x[k]&&!/^\d\d:\d\d\|[1-7]{1,7}$/.test(x[k]))x[k]='';o[id]=x}return o}
 Object.assign(A,{link(){copy(HREF)},nx(){try{localStorage.setItem('note0','1')}catch{}webNote()},async inst(){const e=inst;inst=null;await e?.prompt();webNote()},
- bsave(){WEB.save({filename:'celi-'+ymd()+'.json',data:JSON.stringify(docs)});toast('Копия сохранена в загрузки')},bload(){$('bf').click()},async share(){const d={title:'Цели и кайдзен',text:'Сетка целей 9 на 9: одна цель, 8 опор, 64 привычки. Бесплатно.',url:HREF};if(navigator.share){try{await navigator.share(d)}catch{}}else copy(HREF)}});
+ bsave(){WEB.save({filename:'celi-'+ymd()+'.json',data:JSON.stringify(docs)});toast('Копия сохранена в загрузки')},bload(){$('bf').click()}});
 $('bf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const n=readCopy(JSON.parse(await f.text())),c=Object.keys(n).length;if(!c)throw 0;const old=docs;docs=n;S.goal='';write('copy');draw();toast('Копия загружена',()=>{docs=old;write('copy');draw()})}catch{toast('Это не похоже на копию из приложения')}};
 if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
 document.addEventListener('change',()=>navigator.storage?.persist?.().catch(()=>{}),{once:true});
